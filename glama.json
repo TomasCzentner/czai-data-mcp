@@ -2,7 +2,7 @@
   "$schema": "https://glama.ai/mcp/schemas/server.json",
   "maintainers": ["TomasCzentner"],
   "name": "dev.czai/data-mcp",
-  "description": "B2A / B2B2A geospatial and energy infrastructure analytics Remote MCP (0-PII, OAuth 2.1 PKCE, BYOK Zero-Storage).",
+  "description": "B2A/B2B2A EU energy & geospatial Remote MCP (0-PII, OAuth 2.1 PKCE, BYOK Zero-Storage).",
   "license": "MIT",
   "homepage": "https://data.czai.dev",
   "mcpEndpoint": "https://data.czai.dev/mcp",

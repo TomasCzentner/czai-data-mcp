@@ -1,9 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.czai/data-mcp",
-  "description": "B2A / B2B2A geospatial and energy infrastructure analytics Remote MCP (0-PII, OAuth 2.1 PKCE, BYOK Zero-Storage).",
+  "description": "B2A/B2B2A EU energy & geospatial Remote MCP (0-PII, OAuth 2.1 PKCE, BYOK Zero-Storage).",
   "version": "2.0.0",
   "websiteUrl": "https://data.czai.dev",
+  "repository": {
+    "url": "https://github.com/TomasCzentner/czai-data-mcp",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
