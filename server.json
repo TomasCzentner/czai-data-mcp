@@ -1,8 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "dev.czai/data-mcp",
-  "description": "B2A/B2B2A EU energy & geospatial Remote MCP (0-PII, OAuth 2.1 PKCE, BYOK Zero-Storage).",
-  "version": "2.0.0",
+  "name": "io.github.TomasCzentner/czai-data-mcp",
+  "title": "CzAI Data Commercial Roof & Energy MCP",
+  "description": "US commercial roof & EU energy Remote MCP: 0-PII, 50-row sample/state, signed NAIP/NOAA imagery.",
+  "version": "2.1.0",
   "websiteUrl": "https://data.czai.dev",
   "repository": {
     "url": "https://github.com/TomasCzentner/czai-data-mcp",
@@ -11,7 +12,16 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://data.czai.dev/mcp"
+      "url": "https://data.czai.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Public 50-row sample token (default: Bearer SAMPLE_READONLY_TX50; also FL50, CO50, NC50) or paid Bearer API key / OAuth 2.1.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "Bearer SAMPLE_READONLY_TX50"
+        }
+      ]
     }
   ]
 }

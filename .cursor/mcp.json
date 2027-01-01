@@ -2,7 +2,10 @@
   "mcpServers": {
     "czai-data": {
       "url": "https://data.czai.dev/mcp",
-      "type": "streamable-http"
+      "type": "streamable-http",
+      "headers": {
+        "Authorization": "Bearer SAMPLE_READONLY_TX50"
+      }
     }
   }
 }
