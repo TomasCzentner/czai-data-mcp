@@ -17,7 +17,7 @@ Every sample response includes an `upgrade_hint` linking to the self-serve Payon
 
 ## Quickstart
 
-Discovery methods (`initialize`, `tools/list`, `get_pack_manifest`, `get_workflow_guide`) work without authentication over Streamable HTTP. Data queries accept either **OAuth 2.1 PKCE S256** (auto-discovered via RFC 9728) or a public 50-row read-only sample token (`SAMPLE_READONLY_TX50`, `SAMPLE_READONLY_FL50`, `SAMPLE_READONLY_CO50`, `SAMPLE_READONLY_NC50`).
+Discovery and preview methods (`initialize`, `tools/list`, `get_free_sample`, `get_pack_manifest`, `get_workflow_guide`) work without authentication over Streamable HTTP (`get_free_sample` returns up to 10 verified 0-PII rows per state with `_meta.connect_url`). Full 50-row sample and paid queries accept either **OAuth 2.1 PKCE S256** (auto-discovered via RFC 9728) or a public 50-row read-only sample token (`SAMPLE_READONLY_TX50`, `SAMPLE_READONLY_FL50`, `SAMPLE_READONLY_CO50`, `SAMPLE_READONLY_NC50`).
 
 ### Claude Code (CLI)
 
@@ -94,19 +94,21 @@ curl -sS -X POST https://data.czai.dev/mcp \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_roofs","arguments":{"city":"Houston","solar_free_only":true,"response_budget":"light","limit":5}}}'
 ```
 
-## Tools Exposed (2-Stage Progressive Disclosure + Adaptive `response_budget`)
+## Tools Exposed (11 Tools: Zero-Auth Preview + 2-Stage Progressive Disclosure + Adaptive `response_budget`)
 
+- **Zero-Auth Discovery and Instant Preview:**
+  - `get_free_sample` (up to 10 verified 0-PII rows for TX, FL, CO, or NC without authentication, plus `_meta.connect_url`)
+  - `get_pack_manifest` and `get_workflow_guide`
 - **Stage 1 Compact Search (`light` <= 12 KB / `standard` <= 32 KB / `deep` <= 64 KB):**
   - `search_roofs` (Texas: Houston, DFW, San Antonio, Austin)
   - `search_fl_roofs` (Florida Hurricane Coast: NOAA NHC/SPC wind swaths)
   - `search_co_roofs` (Colorado Front Range: NOAA SPC hail history)
   - `search_nc_roofs` (North Carolina: NOAA SPC hail and wind)
   - `search_eu_spvs` (European utility-scale renewable SPVs >= 10 MW)
-- **Stage 2 On-Demand Dossier and Signed Imagery:**
+- **Stage 2 On-Demand Dossier, Signed Imagery, and FL Permits/Zoning:**
   - `get_roof_dossier` (full canonical Core + homogeneous `weather_signals[]` + GSD-bounded screening findings)
   - `get_roof_imagery` (short-lived <= 900s Cloudflare R2 signed GET URLs for raw 0-EXIF Before/After WebP captures)
-- **Discovery and Guides:**
-  - `get_pack_manifest` and `get_workflow_guide`
+  - `get_roof_permits_and_zoning` (Florida municipal commercial permits and zoning across 50 isolated sample rows via `SAMPLE_READONLY_FL50` or 8,236 paid rows via `pack:florida`; distinguishes `binding_zoning` vs `future_land_use_fallback`, derives `effective_roof_age_yr` strictly from finalized/completed/closed `reroof` permits, and returns explicit `NULL` where no bulk permit API exists)
 
 ## Key Properties
 
