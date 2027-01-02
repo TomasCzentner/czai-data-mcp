@@ -105,10 +105,10 @@ curl -sS -X POST https://data.czai.dev/mcp \
   - `search_co_roofs` (Colorado Front Range: NOAA SPC hail history)
   - `search_nc_roofs` (North Carolina: NOAA SPC hail and wind)
   - `search_eu_spvs` (European utility-scale renewable SPVs >= 10 MW)
-- **Stage 2 On-Demand Dossier, Signed Imagery, and FL Permits/Zoning:**
+- **Stage 2 On-Demand Dossier, Signed Imagery, and Multi-State Permits/Zoning:**
   - `get_roof_dossier` (full canonical Core + homogeneous `weather_signals[]` + GSD-bounded screening findings)
   - `get_roof_imagery` (short-lived <= 900s Cloudflare R2 signed GET URLs for raw 0-EXIF Before/After WebP captures)
-  - `get_roof_permits_and_zoning` (Florida municipal commercial permits and zoning across 50 isolated sample rows via `SAMPLE_READONLY_FL50` or 8,236 paid rows via `pack:florida`; distinguishes `binding_zoning` vs `future_land_use_fallback`, derives `effective_roof_age_yr` strictly from finalized/completed/closed `reroof` permits, and returns explicit `NULL` where no bulk permit API exists)
+  - `get_roof_permits_and_zoning` (multi-state municipal commercial permits and zoning/land regime across 23,077 paid roofs and 200 isolated sample rows via `SAMPLE_READONLY_{FL,TX,NC,CO}50`: FL 89.4% zoning/LU & 35.6% permits, TX 71.0% zoning/land regime incl. Houston Ch. 42 & 39.9% permits, NC 89.1% binding zoning & 35.4% permits, CO 34.1% binding zoning & 26.3% permits; distinguishes `binding_zoning`, `future_land_use_fallback`, and `no_municipal_zoning_jurisdiction`, and derives `effective_roof_age_yr` strictly from finalized/completed/closed `reroof` permits)
 
 ## Key Properties
 
