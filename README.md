@@ -6,16 +6,25 @@ Connect Claude, ChatGPT, Cursor, or any Streamable HTTP MCP client to `https://d
 
 ## Instant Public Sample Mode (50 Rows per State, Zero Signup)
 
-Use the public read-only sample tokens below to inspect live schemas, weather signals, and signed aerial WebP pairs from `DB_SAMPLE` (50 rows per state, 0 PII):
+Use the public read-only sample tokens below to inspect live schemas, weather signals, and signed aerial WebP pairs from the public sample tier (50 rows per state, 0 PII):
 
 - Texas (7,314 full pack): `Authorization: Bearer SAMPLE_READONLY_TX50`
 - Florida (8,236 full pack): `Authorization: Bearer SAMPLE_READONLY_FL50`
 - Colorado (3,804 full pack): `Authorization: Bearer SAMPLE_READONLY_CO50`
 - North Carolina (3,723 full pack): `Authorization: Bearer SAMPLE_READONLY_NC50`
 
-Every sample response includes an `upgrade_hint` linking to the self-serve Payoneer checkout page (`https://data.czai.dev/#packs`) for full dataset access (`DB_PAID` + OAuth 2.1 PKCE / scoped Bearer API key + private R2 imagery).
+Every sample response includes an `upgrade_hint` linking to the self-serve Payoneer checkout page (`https://data.czai.dev/#packs`) for full dataset access (OAuth 2.1 PKCE / scoped Bearer API key and private R2 imagery).
 
 ## Quickstart
+
+Discovery methods (`initialize`, `tools/list`, `get_pack_manifest`, `get_workflow_guide`) work without authentication over Streamable HTTP. Data queries accept either **OAuth 2.1 PKCE S256** (auto-discovered via RFC 9728) or a public 50-row read-only sample token (`SAMPLE_READONLY_TX50`, `SAMPLE_READONLY_FL50`, `SAMPLE_READONLY_CO50`, `SAMPLE_READONLY_NC50`).
+
+### Claude Code (CLI)
+
+```bash
+claude mcp add --transport http czai-data https://data.czai.dev/mcp \
+  --header "Authorization: Bearer SAMPLE_READONLY_TX50"
+```
 
 ### Cursor (`.cursor/mcp.json`)
 
@@ -33,10 +42,57 @@ Every sample response includes an `upgrade_hint` linking to the self-serve Payon
 }
 ```
 
-### Claude / ChatGPT (Custom Connector / Remote MCP)
+### VS Code (`.vscode/mcp.json`)
 
-1. Set the Remote MCP server URL to `https://data.czai.dev/mcp`.
-2. Authenticate via **OAuth 2.1 PKCE S256** (auto-discovered via RFC 9728) for full paid packs, or pass `Authorization: Bearer SAMPLE_READONLY_TX50` to test the 50-row sample tier immediately.
+```json
+{
+  "servers": {
+    "czai-data": {
+      "type": "http",
+      "url": "https://data.czai.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer SAMPLE_READONLY_TX50"
+      }
+    }
+  }
+}
+```
+
+### Claude.ai / Claude Desktop / ChatGPT (Custom Connector)
+
+1. Add a new Remote MCP / Custom Connector pointing to `https://data.czai.dev/mcp`.
+2. For full paid regional packs, complete the automatic **OAuth 2.1 PKCE S256** sign-in (discovered via `https://data.czai.dev/.well-known/oauth-protected-resource`).
+3. For immediate zero-signup evaluation (50 verified buildings per state), configure the header `Authorization: Bearer SAMPLE_READONLY_TX50`.
+
+### Windsurf (`mcp_config.json`)
+
+```json
+{
+  "mcpServers": {
+    "czai-data": {
+      "serverUrl": "https://data.czai.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer SAMPLE_READONLY_TX50"
+      }
+    }
+  }
+}
+```
+
+### Direct HTTP Smoke Check (`curl`)
+
+```bash
+# 1. Public discovery (no auth required)
+curl -sS -X POST https://data.czai.dev/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+# 2. Stage 1 compact search (50-row Texas sample, light budget)
+curl -sS -X POST https://data.czai.dev/mcp \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer SAMPLE_READONLY_TX50" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_roofs","arguments":{"city":"Houston","solar_free_only":true,"response_budget":"light","limit":5}}}'
+```
 
 ## Tools Exposed (2-Stage Progressive Disclosure + Adaptive `response_budget`)
 

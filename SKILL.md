@@ -31,6 +31,7 @@ Pass `response_budget` on any `search_*` or `get_roof_dossier` call to match you
 1. **Stage 1 (Compact Search):** Call `search_roofs` (TX), `search_fl_roofs` (FL), `search_co_roofs` (CO), or `search_nc_roofs` (NC) with `response_budget="light"` (default) to shortlist target `build_id` values.
 2. **Stage 2A (Structured Dossier):** Call `get_roof_dossier(state, build_id, response_budget="standard"|"deep")` for complete Core attributes, homogeneous `weather_signals[]`, and GSD-constrained `contractor_findings`.
 3. **Stage 2B (Raw WebP Imagery):** Call `get_roof_imagery(state, build_id, captures="pair"|"all", ttl_seconds=900)` to obtain short-lived (`<= 900s`) Cloudflare R2 signed GET URLs for raw intact Before/After WebP captures (zero base64, isolated `SAMPLE` vs `PAID` buckets, `Cache-Control: private, no-store` on paid assets).
+4. **European Renewable SPVs:** Call `search_eu_spvs(region, technology, min_mw, limit)` to query verified Italian utility-scale renewable SPVs (`>= 10 MW`) with corporate registries and Sentinel-2 metrics (25-row sample by default; full 140-project dataset unlocked with `pack:eu_spv` scope, 0-PII).
 
 ## Mode Detection (Automatic Branching)
 
